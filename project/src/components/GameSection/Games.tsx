@@ -1,4 +1,5 @@
-import { FC, useState } from "react";
+import type { FC } from "react";
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import Banner from "../../assets/GTA 6 banner.svg";
 import game1 from "../../assets/GTA 5.svg";

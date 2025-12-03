@@ -14,18 +14,21 @@ const EntirePage = () => {
       title: "Grand Theft Auto VI - Veja o 1º trailer agora",
       game: "Rockstar Games",
       date: "5 de dezembro de 2023",
+      id:1,
     },
     {
       bg: bg2,
       title: "1º Trailer. Terça-feira, 5 de Dezembro. 9h Et.",
       game: "Rockstar Games",
       date: "1 de dezembro de 2023",
+      id:2,
     },
     {
       bg: bg3,
       title: "Nova atualização de GTA Online chegando em dezembro",
       game: "GTA Online",
       date: "30 de novembro de 2023",
+      id:3,
     },
   ]
 
