@@ -1,25 +1,37 @@
-type NewsItem = { 
-  bg: string 
-  title: string 
-  game: string 
-  date: string 
-}
+import type { FC } from "react";
+import { useNavigate } from "react-router-dom";
 
-type NewsProps = { 
-  news: NewsItem[] 
-}
+export type NewsItem = {
+  id: number;
+  bg: string;
+  title: string;
+  game: string;
+  date: string;
+};
 
-const News = ({ news }: NewsProps) => {
+type NewsProps = {
+  news: NewsItem[];
+};
+
+const News: FC<NewsProps> = ({ news }) => {
+  const navigate = useNavigate();
+
   return (
     <div className="w-full flex flex-col items-center pt-28 px-5 sm:px-10">
-      <div>
-        <h2 className="text-[48px] font-extrabold self-start pb-10">Últimas Notícias</h2>
+      <div className="w-[75vw] flex flex-col gap-10">
+        <h2 className="text-[48px] font-extrabold self-start pb-10 w-[75vw]">
+          Últimas Notícias
+        </h2>
+
         <div className="hidden lg:flex gap-10">
-          <div className="w-[860px] h-[488px] bg-[#020202] rounded-2xl cursor-pointer hover:scale-105 transition-transform duration-300">
-            <img 
-              src={news[0].bg} 
-              alt="Game Poster" 
-              className="h-[352px] w-full object-cover object-top rounded-t-2xl" 
+          <div
+            className="w-[860px] h-[488px] bg-[#020202] rounded-2xl cursor-pointer hover:scale-105 transition-transform duration-300"
+            onClick={() => navigate(`/news/${news[0].id}`)}
+          >
+            <img
+              src={news[0].bg}
+              alt="Game Poster"
+              className="h-[352px] w-full object-cover object-top rounded-t-2xl"
             />
             <div className="px-8 py-5 flex flex-col gap-[5px]">
               <div className="text-[32px]">{news[0].title}</div>
@@ -29,16 +41,18 @@ const News = ({ news }: NewsProps) => {
               </div>
             </div>
           </div>
+
           <div className="flex flex-col gap-10">
-            {news.slice(1).map((item, i) => (
-              <div 
-                key={i} 
+            {news.slice(1).map((item) => (
+              <div
+                key={item.id}
                 className="w-[260px] h-56 bg-[#020202] rounded-2xl cursor-pointer hover:scale-105 transition-transform duration-300"
+                onClick={() => navigate(`/news/${item.id}`)}
               >
-                <img 
-                  src={item.bg} 
-                  alt="Game Poster" 
-                  className="h-[142px] w-full object-cover object-top rounded-t-2xl" 
+                <img
+                  src={item.bg}
+                  alt="Game Poster"
+                  className="h-[142px] w-full object-cover object-top rounded-t-2xl"
                 />
                 <div className="px-3 py-2 flex flex-col gap-1">
                   <div className="text-[13px]">{item.title}</div>
@@ -52,15 +66,16 @@ const News = ({ news }: NewsProps) => {
           </div>
         </div>
         <div className="flex flex-wrap lg:hidden gap-5 justify-center">
-          {news.map((item, i) => (
-            <div 
-              key={i} 
+          {news.map((item) => (
+            <div
+              key={item.id}
               className="w-full sm:w-[300px] h-56 bg-[#020202] rounded-2xl cursor-pointer hover:scale-105 transition-transform duration-300"
+              onClick={() => navigate(`/news/${item.id}`)}
             >
-              <img 
-                src={item.bg} 
-                alt="Game Poster" 
-                className="h-[142px] sm:h-[160px] w-full object-cover object-top rounded-t-2xl" 
+              <img
+                src={item.bg}
+                alt="Game Poster"
+                className="h-[142px] sm:h-[160px] w-full object-cover object-top rounded-t-2xl"
               />
               <div className="px-3 py-2 flex flex-col gap-1">
                 <div className="text-[13px]">{item.title}</div>
@@ -72,10 +87,9 @@ const News = ({ news }: NewsProps) => {
             </div>
           ))}
         </div>
-
       </div>
     </div>
-  )
-}
+  );
+};
 
-export default News
+export default News;
